@@ -1,0 +1,13 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily,>=stealth,box/.style={draw=gray!70,rounded corners=5pt,minimum width=3.0cm,minimum height=4.0cm,align=left,inner sep=8pt},head/.style={font=\bfseries\color{white},align=center},arr/.style={->,thick,gray!70}]
+\node[box,fill=blue!8] (a) {\textbf{HISTORICAL SOURCES}\\[8pt]Einstein $\cdot$ Gödel\\Hawking $\cdot$ Harris\\Dirmeier $\cdot$ registry\\[12pt]\small Controlled propositions\\enter packet ladder P0--P3};
+\node[box,fill=green!8,right=0.35cm of a] (b) {\textbf{DETERMINISTIC CORE}\\[8pt]E01 Geometry\\E02--E04 graph\\E05--E08 replay\\[12pt]\small Six bounded spacetime\\environments; fixed rules};
+\node[box,fill=violet!8,right=0.35cm of b] (c) {\textbf{AGENT EXPERIMENT}\\[8pt]J1 action/probability\\J2 observation\\X01--X08 protocol\\[12pt]\small Qwen local CPU inference\\3,072 production rows};
+\node[box,fill=orange!10,right=0.35cm of c] (d) {\textbf{EVENT ARCHITECTURE}\\[8pt]Origin timeline\\Local timeline\\Observation timeline\\[12pt]\small Immutable JSONL records\\SQLite index + provenance};
+\node[box,fill=gray!10,right=0.35cm of d] (e) {\textbf{RESULTS \& AUDIT}\\[8pt]Brier contrast\\Fresh agreement\\Replay mismatches\\[12pt]\small Indexed/flat Q1--Q4\\Independent checksums};
+\draw[arr] (a.east)--(b.west); \draw[arr] (b.east)--(c.west); \draw[arr] (c.east)--(d.west); \draw[arr] (d.east)--(e.west);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,6 @@
+pass_id,proposition_id,code,cutoff_check,locator_check,reviewer_type,disagreement,resolution
+P1,XP-EIN-SYNC,supported,pass,pass,independent-text-pass,none,locked
+P1,XP-GOD-CTC,conditional,pass,pass,independent-text-pass,none,locked
+P1,XP-MARVEL-LOOP,context,pass,pass,scene-anchor-pass,none,fiction separated
+P2,XP-EIN-SYNC,supported,pass,pass,hidden-label-repeat,not-run,required follow-up
+P2,XP-GOD-CTC,conditional,pass,pass,hidden-label-repeat,not-run,required follow-up

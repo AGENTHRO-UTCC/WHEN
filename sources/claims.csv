@@ -1,0 +1,4 @@
+claim_id,source_id,claim,scope
+WHEN-D1,,translation quotient classification,WHEN-proposed bounded model
+WHEN-D2,R05,clock summary comparison,provided published summary only
+WHEN-D3,R13,Poisson approximation bound,derivation to be independently reviewed

@@ -1,0 +1,13 @@
+{
+  "protocol_version": "1.0",
+  "root_seed": 20261225,
+  "Q": 1099511627776,
+  "e04a_replicates": 100000,
+  "e04b_replicates": 1000,
+  "e04c_replicates": 1000,
+  "e04d_replicates": 500,
+  "e05_windows": 256,
+  "e07_repeats": 7,
+  "wilson_z": 1.95996398454,
+  "experiments": ["E01","E02","E03","E04","E05","E06","E07","E08"]
+}

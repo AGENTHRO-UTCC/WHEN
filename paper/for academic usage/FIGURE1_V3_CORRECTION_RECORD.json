@@ -1,0 +1,60 @@
+{
+  "input": "paper\\ssdbm2027\\figures\\figure1.png",
+  "backup": "paper\\ssdbm2027\\figures\\figure1_original_v3_backup.png",
+  "before_sha256": "136bb24846f5c642a8355561551b14d5f0588241016499b1213fc91c9c97aad6",
+  "after_sha256": "af37fd7b5a1c0f3dd3de950a27aacecb03bd9ae332620e046ae278073917b92e",
+  "backup_sha256": "136bb24846f5c642a8355561551b14d5f0588241016499b1213fc91c9c97aad6",
+  "method": "targeted inpainting of three numeric text rectangles and Arial Bold redraw; no editable source was present",
+  "patches": [
+    {
+      "field": "P3-P1 Brier contrast",
+      "old": "+0.01454",
+      "new": "-0.00379533",
+      "box": [
+        2130,
+        108,
+        2257,
+        154
+      ],
+      "font_size": 18,
+      "text_xy": [
+        2140,
+        118
+      ]
+    },
+    {
+      "field": "Sensitivity interval",
+      "old": "[-0.01845, 0.04470]",
+      "new": "[-0.01621627, 0.00773933]",
+      "box": [
+        2060,
+        180,
+        2257,
+        224
+      ],
+      "font_size": 11,
+      "text_xy": [
+        2118,
+        187
+      ]
+    },
+    {
+      "field": "Fresh action agreement",
+      "old": "0.4844",
+      "new": "0.47395833",
+      "box": [
+        2158,
+        261,
+        2257,
+        307
+      ],
+      "font_size": 18,
+      "text_xy": [
+        2145,
+        272
+      ]
+    }
+  ],
+  "unchanged_design": "five-stage overview structure, colors, labels, arrows, and embedded imagery were not intentionally changed",
+  "rights_note": "The embedded film still's redistribution/licensing status was not established by the project records and remains an author approval gate."
+}

@@ -1,0 +1,11 @@
+work_id,edition_id,authors,original_date,version_date,date_type,locator,url,evidence_type,access_date,provenance_status
+X02-EIN-1905,EIN-1905-ANN,Albert Einstein,1905,1905,publication,Sections 1-4,https://doi.org/10.1002/andp.19053221004,primary paper,2026-12-25,anchor verified
+X02-MIN-1908,MINK-1908-LECTURE,Hermann Minkowski,1908,1909,presentation/publication,lecture and 1909 print,https://de.wikisource.org/wiki/Raum_und_Zeit_%28Minkowski%29,primary lecture/print,2026-12-25,anchor recorded
+X02-SCH-1916,SCH-1916, Karl Schwarzschild,1916,1916,publication,solution paper,https://arxiv.org/abs/physics/9905030,primary paper,2026-12-25,anchor recorded
+X02-GOD-1949,GOD-1949,Kurt Godel,1949,1949,publication,Rev Mod Phys 21 447,https://doi.org/10.1103/RevModPhys.21.447,primary paper,2026-12-25,anchor verified
+X02-MIS-1966,MIS-1966,W. Misner,1966,1966,technical report,NASA report catalog,https://ntrs.nasa.gov/citations/19660007407,technical report,2026-12-25,anchor recorded
+X02-MARVEL-2019,ENDGAME-AWARDS,Marvel Studios,2019,2019,screenplay version,PDF pp. 78-80,https://disneystudiosawards.s3.amazonaws.com/avengers-endgame/Avengers_Endgame.pdf#page=78,fictional screenplay,2026-12-25,scene anchor verified
+X02-EKT-1991,EKT-1991,Echeverria Klinkhammer Thorne,1991,1991,publication,Phys Rev D 44 1077,https://doi.org/10.1103/PhysRevD.44.1077,primary paper,2026-12-25,anchor recorded
+X02-DET-1991,DET-1991,David Deutsch,1991,1991,publication,Phys Rev D 44 3197,https://doi.org/10.1103/PhysRevD.44.3197,primary paper,2026-12-25,anchor recorded
+X02-HAW-1992,HAW-1992,Stephen Hawking,1992,1992,publication,Phys Rev D 46 603,https://doi.org/10.1103/PhysRevD.46.603,primary paper,2026-12-25,anchor recorded
+X02-EVE-1957,EVE-1957,Hugh Everett,1957,1957,publication,Rev Mod Phys 29 454,https://doi.org/10.1103/RevModPhys.29.454,primary paper,2026-12-25,context only

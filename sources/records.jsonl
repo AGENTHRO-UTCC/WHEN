@@ -1,0 +1,20 @@
+{"id":"R01","title":"Discrete Group Actions on Spacetimes: Causality Conditions and the Causal Boundary","url":"https://arxiv.org/abs/gr-qc/0310071","evidence":"paper","role":"quotient and cover","scope":"global causal structure"}
+{"id":"R02","title":"Causal Classification of Conformally Flat Lorentzian Cylinders","url":"https://arxiv.org/abs/1103.5960","evidence":"paper","role":"cylinder classes","scope":"not sampled probability"}
+{"id":"R03","title":"Extended time-travelling objects in Misner space","url":"https://arxiv.org/abs/1102.0907","evidence":"paper","role":"Misner convention","scope":"cover and fixed-T orbits"}
+{"id":"R04","title":"Wormholes, Time Machines, and the Weak Energy Condition","url":"https://doi.org/10.1103/PhysRevLett.61.1446","evidence":"paper","role":"context","scope":"conditional physics"}
+{"id":"R05","title":"Optical Clocks and Relativity","url":"https://doi.org/10.1126/science.1192720","evidence":"published summary","role":"clock anchor","scope":"33 cm elevation"}
+{"id":"R06","title":"Resolving the gravitational redshift within a millimeter atomic sample","url":"https://arxiv.org/abs/2109.12238","evidence":"preprint summary","role":"clock gradient","scope":"corrected main-text value"}
+{"id":"R07","title":"A lab-based test of the gravitational redshift with a miniature clock network","url":"https://arxiv.org/abs/2207.07145","evidence":"preprint summary","role":"clock gradient","scope":"abstract value"}
+{"id":"R08","title":"On Recovering Continuum Topology from a Causal Set","url":"https://arxiv.org/abs/gr-qc/0604124","evidence":"paper","role":"related reconstruction","scope":"partial orders"}
+{"id":"R09","title":"Stable Homology as an Indicator of Manifoldlikeness in Causal Set Theory","url":"https://arxiv.org/abs/0902.0434","evidence":"paper","role":"related computation","scope":"manifoldlikeness"}
+{"id":"R10","title":"Causal Set Generator and Action Computer","url":"https://arxiv.org/abs/1709.03013","evidence":"paper","role":"generation precedent","scope":"computational cost"}
+{"id":"R11","title":"The causal set approach to quantum gravity","url":"https://arxiv.org/abs/1903.11544","evidence":"review","role":"context","scope":"partial orders differ"}
+{"id":"R12","title":"Directed Graph Embeddings in Pseudo-Riemannian Manifolds","url":"https://arxiv.org/abs/2106.08678","evidence":"paper","role":"embedding context","scope":"not known witnesses"}
+{"id":"R13","title":"Poisson Approximation and the Chen-Stein Method","url":"https://dornsife.usc.edu/larry-goldstein/wp-content/uploads/sites/221/2023/06/pacs-1.pdf","evidence":"paper","role":"Poisson bound","scope":"Theorem 1"}
+{"id":"R14","title":"The scaling limit of Poisson-driven order statistics with applications in geometric probability","url":"https://arxiv.org/abs/1201.5282","evidence":"paper","role":"related asymptotics","scope":"distinct point process"}
+{"id":"R15","title":"Depth-First Search and Linear Graph Algorithms","url":"https://doi.org/10.1137/0201010","evidence":"paper","role":"SCC algorithm","scope":"graph search"}
+{"id":"R16","title":"Adaptive Precision Floating-Point Arithmetic and Fast Robust Geometric Predicates","url":"https://www.cs.cmu.edu/~quake/robust.html","evidence":"technical page","role":"predicate precedent","scope":"no borrowed guarantee"}
+{"id":"R17","title":"Particle detectors under chronological hazard","url":"https://arxiv.org/abs/2402.17825","evidence":"paper","role":"related detection","scope":"different observable"}
+{"id":"R18","title":"The quantum physics of chronology protection","url":"https://arxiv.org/abs/gr-qc/0204022","evidence":"paper","role":"physical limitations","scope":"conjectures"}
+{"id":"R19","title":"Closed timelike curves via post-selection: theory and experimental demonstration","url":"https://arxiv.org/abs/1005.2219","evidence":"paper","role":"information-processing context","scope":"not geometric observation"}
+{"id":"R20","title":"Irreversibility and the arrow of time in a quenched quantum system","url":"https://arxiv.org/abs/1502.06704","evidence":"paper","role":"thermodynamic context","scope":"distinct from chronology"}

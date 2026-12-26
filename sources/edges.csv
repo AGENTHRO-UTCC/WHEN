@@ -1,0 +1,17 @@
+source,target,relation
+R01,WHEN-D1,supports
+R02,WHEN-D1,constrains
+R03,WHEN-D4,supports
+R05,WHEN-D2,supplies-summary
+R13,WHEN-D1,methodological-support
+M01,E03,implemented_by
+M03,E03,implemented_by
+M04,E03,implemented_by
+M05,E03,implemented_by
+M06,E08,implemented_by
+R05,E02,tested_by
+R06,E02,tested_by
+R07,E02,tested_by
+R13,E04,supports
+R15,E03,tested_by
+R16,E05,constrains

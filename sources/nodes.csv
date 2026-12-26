@@ -1,0 +1,15 @@
+id,type,label
+D1,domain,relativity
+D2,domain,gravitation
+D3,domain,topology
+D4,domain,chronology
+D5,domain,wormholes
+D6,domain,quantum models
+D7,domain,thermodynamics
+D8,domain,feasibility
+M01,model,Minkowski
+M02,model,static Schwarzschild exterior
+M03,model,spacelike cylinder
+M04,model,null cylinder
+M05,model,timelike cylinder
+M06,model,Misner space

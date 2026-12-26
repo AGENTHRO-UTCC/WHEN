@@ -1,0 +1,5 @@
+query_id,date,scope,source,action,result
+X02-Q1,2026-12-25,screenplay and historical anchors,public web,read-only targeted search,screenplay PDF and source anchors located
+X02-Q2,2026-12-25,Einstein 1905,public web,read-only targeted search,DOI and accessible translation anchor located
+X02-Q3,2026-12-25,Godel 1949,public web,read-only targeted search,APS DOI and paper metadata located
+X02-Q4,2026-12-25,Misner report,public web,read-only targeted search,NASA catalog anchor recorded

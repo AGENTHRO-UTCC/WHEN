@@ -1,0 +1,8 @@
+model_id,work_id,relationship,rationale,scope
+M01,X02-EIN-1905,context,flat clock ordering lineage,historical context not evidence of loop
+M02,X02-SCH-1916,context,static exterior geometry,benchmark adapter
+M03,X02-GOD-1949,context,global chronology context,not a cylinder derivation
+M03,X02-MIS-1966,context,quotient lineage,not a founding-date claim
+M06,X02-MIS-1966,context,Misner historical anchor,technical report relationship
+M06,R03,implemented comparison,Misner coordinate convention,core portability check
+M05,X02-MARVEL-2019,fictional bridge,story access assumption,not physical evidence
