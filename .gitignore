@@ -1,0 +1,33 @@
+/WHEN_CODEX_GOAL.md
+/docs/math.md
+/WHEN_EXTENDED_AGENT_GOAL.md
+
+# Python caches and local tooling output
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+
+# Interrupted or partial downloads
+*.part
+*.partial
+
+# Large local model weights
+models/*.gguf
+models/*.bin
+
+# Generated release bundles and temporary paper builds
+/*.zip
+/release_candidate_*/
+/refs5_final_build/
+/paper/for academic usage/
+paper/ssdbm2027/*_build/
+paper/ssdbm2027/*_render*/
+paper/ssdbm2027/*_montage*
+paper/ssdbm2027/*.aux
+paper/ssdbm2027/*.bbl
+paper/ssdbm2027/*.blg
+paper/ssdbm2027/*.log
+paper/ssdbm2027/*.out

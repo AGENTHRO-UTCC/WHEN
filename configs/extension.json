@@ -1,0 +1,19 @@
+{
+  "extension_protocol": "1.1",
+  "master_seed": 20261225,
+  "model_repo": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+  "model_file": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+  "quantization": "Q4_K_M",
+  "runtime": "llama.cpp b10236 CPU",
+  "endpoint": "http://127.0.0.1:8099/v1/chat/completions",
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "max_tokens": 160,
+  "packets": ["P0","P1","P2","P3"],
+  "prompt_versions": ["named","masked"],
+  "production_trajectories": 3072,
+  "pilot_trajectories": 48,
+  "baseline_trajectories": 576,
+  "fresh_replication_trajectories": 384,
+  "pilot_excluded_from_analysis": true
+}

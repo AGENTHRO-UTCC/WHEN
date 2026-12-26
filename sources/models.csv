@@ -1,0 +1,7 @@
+model_id,name,class,scope
+M01,Minkowski,flat translation quotient,benchmark
+M02,static Schwarzschild exterior,static weak-field clock,benchmark
+M03,spacelike cylinder,translation quotient,benchmark
+M04,null cylinder,translation quotient,benchmark
+M05,timelike cylinder,translation quotient,benchmark
+M06,Misner space,boost quotient,portability validation

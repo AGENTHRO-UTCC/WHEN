@@ -1,0 +1,8 @@
+proposition_id,work_id,cutoff,topic,code,paraphrase,locator,status
+XP-EIN-SYNC,X02-EIN-1905,1905,clock ordering,supported,The paper develops operational clock synchronization in inertial frames,Sections 1-4,source-supported paraphrase
+XP-GOD-CTC,X02-GOD-1949,1949,loop existence,conditional,The rotating solution is used to discuss closed timelike lines,Rev Mod Phys 21 447,source-supported paraphrase
+XP-EKT-CONSIST,X02-EKT-1991,1991,consistency,conditional,Classical consistency constraints are analyzed for chronology-protection scenarios,Phys Rev D 44 1077,anchor recorded
+XP-DET-CONSIST,X02-DET-1991,1991,consistency,conditional,A quantum consistency model is distinct from geometric witness construction,Phys Rev D 44 3197,anchor recorded
+XP-HAW-PROTECT,X02-HAW-1992,1992,feasibility,conditional,Chronology protection is presented as a conjectural physical limitation,Phys Rev D 46 603,anchor recorded
+XP-MARVEL-LOOP,X02-MARVEL-2019,2019,fictional premise,context,The screenplay depicts a Time Stone borrowing and states a return premise,PDF pp. 78-80,fiction-only
+XP-WHEN-QUOTIENT,,2026,geometry,supported,WHEN specifies a finite translation-quotient benchmark,WHEN_CODEX_GOAL.md,project-derived design

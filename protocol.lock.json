@@ -1,0 +1,13 @@
+{
+  "protocol_version": "1.0",
+  "protocol_file": "WHEN_CODEX_GOAL.md",
+  "root_seed": 20261225,
+  "Q": 1099511627776,
+  "dtype": "uint64 raw integers, exact Fraction labels",
+  "rng": "PCG64 keyed by SHA-256 canonical JSON stream tuple",
+  "production_experiments": ["E01","E02","E03","E04","E05","E06","E07","E08"],
+  "production_counts": {"E04a":1000000,"E04b":72000,"E04b_paths":6000,"E04c":56000,"E04d":32000,"E05":5888,"E06":41216},
+  "primary_rule": "0 < dx < 1 and dt > abs(dx)",
+  "frozen_before_production": true,
+  "hash_method": "sha256"
+}
