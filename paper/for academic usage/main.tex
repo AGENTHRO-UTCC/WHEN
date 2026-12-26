@@ -1,0 +1,416 @@
+\documentclass[sigconf,review,nonacm]{acmart}
+\setcopyright{none}
+% Only the verified conference/track name is supplied. Date and location remain
+% blank until author confirmation; this suppresses acmart's default placeholder.
+\acmConference[SSDBM 2027]{SSDBM 2027 Regular Research Paper Track}{}{}
+\settopmatter{printacmref=false}
+\AtBeginDocument{\settopmatter{printacmref=false}}
+\fancyfoot[C]{\thepage}
+\fancyfoot[LE,RO]{}
+\fancyfoot[LO,RE]{}
+\fancyhead[CE,CO]{}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{url}
+\usepackage{xcolor}
+\setlength{\emergencystretch}{3em}
+\usepackage{tikz}
+% Normalize legacy mojibake retained in the abstract/source timeline for pdfLaTeX.
+\DeclareUnicodeCharacter{00E2}{-}
+\DeclareUnicodeCharacter{2212}{-}
+\DeclareUnicodeCharacter{02C6}{}
+\DeclareUnicodeCharacter{2019}{}
+\DeclareUnicodeCharacter{00C3}{}
+\DeclareUnicodeCharacter{00B6}{o}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,shapes.geometric}
+\newcommand{\when}{\textsc{when}}
+\newcommand{\qwen}{Qwen2.5-1.5B-Instruct}
+\title[WHEN]{WHEN (What History can be ENgineer): An Open Computational Architecture for Benchmarking Time Travel and Causality Across Relativistic Spacetimes}
+\author{Taechasith Kangkhuntod}
+\affiliation{\institution{UTCC Agenthropology Initiative, School of Engineering, University of the Thai Chamber of Commerce}\city{Bangkok}\country{Thailand}}
+\author{Nantita Damrongpanawan}
+\affiliation{\institution{UTCC Agenthropology Initiative, School of Engineering, University of the Thai Chamber of Commerce}\city{Bangkok}\country{Thailand}}
+\author{Manisra Baramichai}
+\affiliation{\institution{UTCC Agenthropology Initiative, School of Engineering, University of the Thai Chamber of Commerce}\city{Bangkok}\country{Thailand}}
+\renewcommand{\shortauthors}{Kangkhuntod et al.}
+\begin{teaserfigure}
+  \includegraphics[width=\textwidth,keepaspectratio]{figures/figure1.png}
+  \caption{Overview of the WHEN computational architecture and experimental workflow.}
+\end{teaserfigure}
+\begin{document}
+\begin{abstract}
+Scientific workflows involving relativistic spacetime, historical knowledge, and counterfactual reasoning produce heterogeneous temporal records whose causal relationships, provenance, and reproducibility are difficult to establish. We introduce WHEN, an open computational architecture for representing, benchmarking, and auditing temporal and causal histories across relativistic spacetime models and controlled agent simulations. The architecture separates physical constraints, historical source provenance, and model-generated interventions through a unified event representation linking origin, local, and observation timelines. We evaluate six bounded spacetime environments through eight deterministic benchmark experiments and extend the framework using 3,072 locally generated language-model trajectories, 576 deterministic baselines, and 384 fresh replication trajectories. The primary historical-packet comparison yields a P3−P1 Brier-loss difference of +0.01454, with a case-composition sensitivity interval of [−0.01845, 0.04470], providing no reliable evidence of improved predictive accuracy from later information packets. Fresh-generation action agreement reaches only 0.4844, despite zero mismatches in deterministic transition replay. Indexed and flat queries also produce identical results across four audited query classes. These findings distinguish reproducibility of computational histories from stability of generative model behavior. WHEN provides a provenance-aware infrastructure for independently reconstructing, comparing, and extending temporal scientific experiments without conflating hypothetical scenarios, mathematical models, and empirical observations.
+\end{abstract}
+\keywords{scientific data management, provenance, temporal reasoning, causal graphs, reproducibility, large language models}
+\maketitle
+
+\section{Introduction}
+Scientific workflows increasingly combine simulation, historical records, versioned data, and AI agents. Temporal language is especially difficult to audit when a workflow mixes physical time, transaction time, hypothetical branches, and model-generated explanations. WHEN treats this problem as an evidence architecture: every claim is attached to a frozen protocol, a row-level provenance record, a deterministic transition rule, and a replayable artifact.
+
+\section{Mathematical Foundations}
+All core calculations use dimensionless units $c=1$ and signature $(-,+)$. The six model records are: M01, flat Minkowski space; M02, the static Schwarzschild exterior; M03, a spacelike translation cylinder; M04, a null translation cylinder; M05, a timelike translation cylinder; and M06, a Misner boost quotient. M01 uses $ds^2=-dt^2+dx^2$. M02 uses the exterior line element $ds^2=-(1-2M/r)dt^2+(1-2M/r)^{-1}dr^2+r^2d\Omega^2$. The cylinder family starts with the flat cover and identifies
+\[
+ (t,x)\sim(t+kT,x+kL),\quad k\in\mathbb Z,
+\]
+with $L=1$ and $r=T/L$. The generator has squared norm $L^2(1-r^2)$: $r<1$ is spacelike, $r=1$ null, and $r>1$ timelike. M06 uses the boost quotient $(u,v)\sim(2^k u,2^{-k}v)$; the experimental sign parameter $T$ controls the tested orbit regime, while the cover/quotient distinction is retained in the certificate.
+
+For a lifted edge from $p_i=(t_i,x_i)$ to an image of $p_j$, let $\Delta x=x_j-x_i+k$ and $\Delta t=t_j-t_i+kr$. The finite graph admits an edge only when $0<\Delta x<1$; it is strict timelike when $\Delta t>|\Delta x|$, null when $\Delta t=|\Delta x|>0$, and otherwise absent. The exact predicate is evaluated without tolerance. This explicit separation of exact predicates from floating-point representation follows standard numerical cautions about rounding, stability, and IEEE arithmetic \cite{goldberg1991,higham2002,ieee7542019}. A certificate stores both endpoint IDs, winding $k$, lifted coordinates, edge margins, time orientation, and closure. Its winding is $W=\sum k$ and its net displacement is $(Wr,W)$; an accepted cycle must close in the quotient and every segment must satisfy the relevant predicate.
+
+For the production cylinder parameterization $x,u\sim U[0,1)$ and $t=u+rx$, set $e=r-1$. For unequal $x$, the finite rule fixes $k=0$ when $x_j>x_i$ and $k=1$ otherwise. The strict pair inequality for $x_1<x_2$, $d=x_2-x_1$, and $z=u_2-u_1$ is
+\[
+ -ed<z<e(1-d).
+\]
+Integrating the triangular density $1-|z|$ over $d\in(0,1)$ gives the declared two-event probability $p(e)=e-e^2/3$ for $0\le e\le1$; strict cycles are impossible for $e\le0$. This is a finite-rule probability, not a continuum claim outside the stated range.
+
+The original pair-detection reduction transforms points using $y=t-x=u+ex$. A cycle must contain a strict decrease in $y$; a decreasing edge has a reverse strict edge. Sorting by $y$ and grouping exact ties therefore suffices: for adjacent groups $A,B$, accept a pair when $y_B-y_A<e$ and $\min x(A)<\max x(B)$, then validate the two lifted edges independently. Necessity follows because a qualifying nonadjacent pair whose adjacent tests all failed would force nonincreasing $x$ across the intervening groups, contradicting the pair inequality. The algorithm is $O(N\log N)$ time and $O(N)$ memory. It is confined to this strict finite rule and is not applied to null loops or arbitrary geometries.
+
+For $M=N(N-1)/2$ unordered pairs, $X=\sum I_{ij}$ has $E[X]=Mp$ by linearity. The independent-pair expression $1-(1-p)^M$ is reported only as a heuristic. The certified dependency bound uses the predeclared Chen--Stein neighborhood: each pair shares an endpoint with $2(N-2)$ pairs, disjoint pairs are independent, and the conservative terms are $b_1=M(2N-3)p^2$ and $b_2\le2M(N-2)e^2$. These derivations are proposed reductions for the specified finite rule; quotient classification, Schwarzschild geometry, and Chen--Stein approximation are known results used as foundations. Numerical estimates are labeled separately.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=3pt and 2pt,>=Latex, every node/.style={font=\scriptsize}, box/.style={draw,rounded corners,fill=blue!5,align=center,minimum height=0.48cm,inner sep=2pt}, store/.style={draw,rounded corners,fill=green!7,align=center,minimum height=0.48cm,inner sep=2pt}]
+\node[box] (src) {locked sources\\and parameters};
+\node[box,right=of src] (geo) {six metrics\\and exact predicates};
+\node[box,right=of geo] (evt) {event schema\\and certificates};
+\node[store,right=of evt] (raw) {immutable raw\\trajectory store};
+\node[store,right=of raw] (idx) {indexed event\\store + flat view};
+\draw[->] (src)--(geo); \draw[->] (geo)--(evt); \draw[->] (evt)--(raw); \draw[->] (raw)--(idx);
+\node[box,below=of evt] (replay) {replay and\\integrity checks};
+\node[box,below=of idx] (pub) {tables, figures,\\offline observatory};
+\draw[->] (evt)--(replay); \draw[->] (idx)--(pub); \draw[->] (replay)--(pub);
+\end{tikzpicture}
+\caption{WHEN data model: certificates precede responses; indexed views are audited against raw provenance.}
+\label{fig:architecture}
+\end{figure}
+
+\section{Related Work and Scope}
+Temporal database research established that time-varying facts require explicit semantics and that valid and transaction time are distinct dimensions \cite{snodgrass1992,tansel1993,jensen1992}; SQL:2011 made temporal table operations concrete for relational systems \cite{temporal_kulkarni2012}, while schema versioning and valid-time indeterminacy show why historical state and uncertainty need explicit representations \cite{temporal_roddick2009,temporal_anselma2013}. Interval algebra makes the relations among events explicit rather than leaving them to prose \cite{allen1983,temporal_intervals2005}. Provenance standards likewise model entities, activities, agents, derivations, and temporal attributes \cite{prov}, while database provenance work provides formal why/where, semiring, and survey perspectives \cite{buneman2001,green2007,cheney2009} and workflow systems operationalize provenance capture across heterogeneous executions \cite{freire2008b,prov_marinho2011,prov_cosmology2008,prov_neuromanager2019}. Data-citation research treats reproducible references to derived results as a database problem \cite{prov_datacitation2017}. Causal inference emphasizes assumptions and identifiable estimands rather than narrative plausibility \cite{pearl2009,halpern2005,shpitser2006,rubin1974,spirtes2000}. These ideas motivate WHEN's separation between a history class, an execution event, and an observation.
+
+Closed timelike curves and chronology protection are physical topics with mathematical and physical constraints, not tests that a language model can settle \cite{godel1949,hawking1992,harris2003,hawkingellis1973,spacetime_tipler1977}. The self-consistency, wormhole, compact-core, and cosmic-string literatures give distinct examples of the physical assumptions that must not be conflated \cite{novikov1980,morris1988,ori1993,gott1991,friedman1990,thorne1994}. Quotient causality is a known mathematical subject: Harris studies discrete group actions and causal boundaries, while Dirmeier classifies conformally flat Lorentzian cylinders \cite{harrisquotient,dirmeier}. WHEN therefore uses relativistic and causal literature as a source registry and formal context, but its empirical agent result concerns only responses to supplied packets. Recent temporal-reasoning benchmarks evaluate language models across temporal phenomena and report substantial gaps from human performance \cite{timebench}; broader evaluation work stresses multidimensional, holistic measurement \cite{liang2022,hendrycks2021}. Generative-agent work demonstrates memory and planning architectures for believable interactive behavior \cite{park2023}, while chain-of-thought, ReAct, and Reflexion illustrate prompting and agent scaffolds with different reproducibility implications \cite{wei2022,yao2023,shinn2023}. Tool-use benchmarks expose a distinction between language generation and executable API interaction \cite{agent_toolllm2023}, and software-engineering benchmarks evaluate agents against repository-level tasks rather than isolated answers \cite{agent_swebench2024}. Complementary agent benchmarks evaluate general interaction, web tasks, multimodal desktop tasks, and multi-turn behavior \cite{agentbench2023,gaia2023,webarena2023,osworld2024,agentboard2024}. WHEN differs in its primary object: an auditable scientific-data pipeline whose unit of analysis is a provenance-linked trajectory, not a claim that an agent is human-like.
+
+The literature review is targeted, not exhaustive. It covers temporal data, provenance, causal analysis, agent workflows, and temporal reasoning sufficient to define the system boundary. The project records retain a broader source map and explicitly prohibit exhaustive-review or originality claims. Within these boundaries, temporal database surveys and bitemporal indexes clarify the storage semantics that WHEN makes explicit \cite{jensen1999temporal,ooi1998bitemporal,bliujute2000bitemporal}; workflow-provenance browsers make lineage graphs inspectable \cite{anand2010provenancebrowser}, while efficient graph queries and navigation models address how lineage is explored in practice \cite{anand2010provenancequery,anand2009provenancenavigation,anand2012provenancesupport}; provenance storage benchmarks, search, and data differencing connect lineage representation to measurable retrieval and reproducibility operations \cite{chebotko2012utpb,abujabal2017workflowsearch,missier2013differencing,cohenboulakia2012rewriting}; reproducibility policy studies connect data/code availability to journal practice \cite{stodden2013policy}, and workflow platforms show how collaborative execution can be made accessible and repeatable \cite{afgan2018galaxy}; workload comparisons motivate bounded storage claims \cite{pavlo2009comparison}; physical discussions of closed timelike curves remain distinct from fictional or computational scenarios \cite{cooperstock2005ctc}, with causality theory and determinism providing the mathematical boundary \cite{minguzzi2019lorentzian,doboszewski2019determinism,lesourd2019singularities}; API-agent benchmarks test executable interaction rather than text agreement alone \cite{guo2024ctouleval}, including sequential instruction following and multimodal desktop/web tasks \cite{chen2024sifo,kapoor2024omniact}; and reproducible computational science also requires practical execution habits beyond metadata capture \cite{barba2019praxis,sufi2014software,navarro2020containers,isdahl2019reproducibility}. Scalable join primitives and compressed graph traversal are useful systems comparison points, but WHEN does not claim either as a new algorithm \cite{vemuri2014execution,sha2019gpu}.
+
+\section{WHEN Architecture and Data Model}
+Figure~\ref{fig:architecture} summarizes the pipeline. Source records and protocol locks feed a deterministic geometry layer. The extension then produces model-facing packets, local responses, normalized events, and derived summaries. Raw artifacts are immutable inputs to analysis; the offline observatory is a view, not a source of truth.
+
+Each history record carries an origin timeline, local timeline, observation timeline, a rule-cell identifier, packet condition, model seed, action, response validity, and parent links. The architecture keeps the following distinct: (a) source provenance, (b) a stipulated fictional scenario, (c) deterministic rule evaluation, (d) model output, and (e) statistical summaries. This prevents a response from being silently promoted into a physical or historical observation.
+
+The event schema has immutable identifiers for run, experiment, cell, trial, geometry, exact parameters, $N$, sampler, seed, method, dtype, rule, input pointer, truth kind, continuum class, predicted class, witness ID, validation status, failure reason, shard, and configuration hash. Temporal coordinates are stored as origin, local, and observation fields; an event may point to a parent event and to a source packet. Branching is represented by a parent link plus a policy label, while versioning is explicit in the protocol and prompt hashes. A response is never overwritten by its normalized interpretation.
+
+The core transition algorithm is: (1) reconstruct the stipulated cover point and candidate images; (2) evaluate the exact finite edge predicate; (3) build only the required adjacency records; (4) run D, O, or B as the declared method; (5) independently validate every reported certificate from lifted endpoints; and (6) append a content-addressed response and event record. The extension algorithm is analogous: freeze packet and case joins, run J1 in an empty context, execute only the deterministic simulator transition, run J2 in a fresh context containing authorized observations, then persist raw response, parsed response, validity, and parent links separately.
+
+Q1 is a total trajectory count, Q2 groups by environment, Q3 groups by packet and prompt version, and Q4 groups by action. The SQLite index contains 3,072 rows and occupies 360,448 bytes. Indexed and flat outputs are exactly equal for all four queries. Median indexed versus flat times for balanced 4-, 8-, and 16-case subsets were, respectively, 0.3408/0.3240 ms, 0.3620/0.3690 ms, and 0.4304/0.4241 ms (seven repeats, indexed/flat). Direct Q1--Q4 medians were 0.0577, 0.6213, 1.1128, and 0.6004 ms. Thus the index provides correctness and queryability here, not a universal speed advantage; the flat baseline is slightly faster for some small balanced scans. Index-construction wall time and peak RSS are recorded in the data-system audit, while the existing audit does not claim a separately measured construction peak beyond the 360,448-byte on-disk index.
+
+\begin{table*}[t]
+\caption{WHEN trajectory/event schema and audit contract.}
+\label{tab:schema}
+\centering
+\small
+\begin{tabular}{p{0.18\textwidth}p{0.34\textwidth}p{0.38\textwidth}}
+\toprule
+Object & Stored representation & Provenance and validation \\
+\midrule
+Trajectory key & run, environment/rule cell, case $(t,g,s,c)$, packet, prompt version, draw, seed & Unique trajectory ID; packet and case joins are frozen before inference. \\
+Timeline/event & origin, local, and observation states; event kind; parent ID; policy label & Parent links distinguish branch/rewrite history from information flow; raw responses are retained beside parsed fields. \\
+J1/J2 response & exact raw text, parsed action/probability or observation, validity, failure reason & Invalid J1 rows remain in JSONL and are excluded from probability losses; J2 receives only authorized observations. \\
+Deterministic transition & environment, action, acquisition, availability/vulnerability, history class, checkpoint & Recomputed from the locked simulator; certificates and transition replay are independently verified. \\
+Query/audit layer & Q1 total count; Q2 environment groups; Q3 packet/prompt groups; Q4 action groups & SQLite results are compared with an independent flat scan; corruption tests and clean replay must reject altered evidence. \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Architecture ablation and synthetic scalability}
+To separate the contribution of representation from the contribution of storage, we ran a reproducible ablation on the same 3,072-row production panel. The basic level is a compact flat event log; the provenance-aware level adds five normalized events per trajectory, parent links, and payload hashes; the full WHEN level adds SQLite indexes and the verification contract. All three levels answer the same Q1--Q4 count/group queries. The basic level reproduced the query answers but had no lineage reconstruction or integrity-detection function. The provenance-aware level reconstructed all 15,360 parent-linked events and detected broken parent links; the full level retained that lineage and added content-hash/schema/replay checks. These are measured functions of the implemented levels, not claims that an unprotected JSONL file cannot be wrapped by another system.
+
+\begin{table*}[t]
+\caption{Measured architecture ablation on the preserved 3,072-row production panel. Times are local wall-clock medians and storage is the recorded artifact size.}
+\label{tab:ablation}
+\centering
+\small
+\begin{tabular}{p{0.23\textwidth}rrrrll}
+\toprule
+Level & Rows & Storage (bytes) & Build (ms) & Query (ms) & Lineage & Integrity detection \\
+\midrule
+Basic flat event log & 3,072 & 849,824 & 430.71 & 45.69 & no & no \\
+Provenance-aware events & 15,360 & 4,425,650 & 1,749.71 & 220.07 & yes & parent links \\
+Full WHEN verification & 15,360 & 8,005,554 & 292.15 & 111.58 & yes & hash/schema/replay \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+We also evaluated identical Q1--Q4 semantics at 3,072, 30,000, 300,000, and 1,000,000 records. Only 3,072 records are the original corrected v3 model-generated panel; larger panels are deterministic cyclic expansions marked synthetic. Under the common Python materialization path, the one-million-row JSONL, SQLite, and Parquet files occupied 209.6 MB, 119.7 MB, and 3.6 MB, with median query times of 12,475, 226, and 10,175 ms, respectively. SQLite was fastest in that indexed Python workload, while Parquet was smallest. We separately ran native DuckDB SQL over Parquet with the same Q1--Q4 projections, five repeats, and fresh-connection versus reused-connection regimes (Table~\ref{tab:duckdb}). At one million rows, native DuckDB medians were 28.9 ms for a fresh connection and 13.9 ms for a reused connection; this is not comparable to the Python-materialization timing and does not establish a universal database ranking. The cold label does not evict the operating-system page cache. All results are one-host evidence; construction cost, memory, cache state, and execution strategy remain limitations.
+
+\begin{table*}[t]
+\caption{Supplementary native DuckDB/Parquet baseline using the same Q1--Q4 semantics and projected columns. Build is Parquet ingestion/write time; cold uses a fresh DuckDB connection per query bundle, while warm reuses one connection after a warm-up. Five repeats were collected; cold does not evict the operating-system page cache.}
+\label{tab:duckdb}
+\centering
+\small
+\begin{tabular}{rrrrr}
+\toprule
+Records & Parquet storage (bytes) & Build/ingestion (ms) & Cold median (ms) & Warm median (ms) \\
+\midrule
+3,072 & 5,693 & 567.790 & 21.996 & 7.091 \\
+30,000 & 106,303 & 72.190 & 21.596 & 6.612 \\
+300,000 & 892,899 & 466.372 & 25.097 & 11.111 \\
+1,000,000 & 3,271,706 & 1,310.008 & 28.915 & 13.910 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}{0.47\textwidth}\centering\textbf{(a) Architecture ablation}\par\includegraphics[width=\linewidth]{figures/F11_architecture_ablation.pdf}\end{minipage}\hfill
+\begin{minipage}{0.47\textwidth}\centering\textbf{(b) Synthetic scalability}\par\includegraphics[width=\linewidth]{figures/F12_scalability.pdf}\end{minipage}
+\caption{Measured data-management experiments. (a) Construction and Q1--Q4 query medians for three WHEN representation levels on the preserved production panel. (b) Query medians across original and deterministic synthetic record counts; the larger panels are not model-generated evidence.}
+\label{fig:system-evaluation}
+\end{figure*}
+
+WHEN's contribution is therefore the auditable contract joining raw model output to a deterministic transition, a provenance-linked event history, an independently recomputable truth label, and an indexed view whose equality with a flat representation is tested. It is not simply JSONL storage or a SQLite schema, and it does not claim a new temporal-database indexing algorithm. Temporal databases supply time semantics \cite{snodgrass1992,tansel1993,jensen1992,temporal_kulkarni2012}; workflow-provenance work supplies derivation and execution lineage \cite{prov,buneman2001,freire2008b,prov_marinho2011,prov_scicumulus2010}; reproducibility work emphasizes capturing experiment context, workflow portability, and independent verification \cite{repro_davison2012,repro_nextflow2017,repro_cohenboulakia2017,repro_popper2019,repro_heroux2011}; data-citation work formalizes references to derived results \cite{prov_datacitation2017}; and embedded analytical systems provide a relevant storage-performance comparison point \cite{storage_raasveldt2019}. WHEN combines these concerns around counterfactual temporal histories and keeps physical constraints, source propositions, model responses, and derived claims in separate auditable layers.
+
+\paragraph{Illustrative, not measured.} A hypothetical raw J1 response may contain \texttt{action=KEEP} and \texttt{p\_origin\_change\_if\_keep=0.70}. The locked transition would then be recomputed from its environment and $(t,g,s,c)$, producing the binary forced-KEEP label $z$; if $z=1$, the illustrative Brier contribution would be $(0.70-1)^2=0.09$. A normalized event would link J1 to the deterministic transition and then to the J2-visible checkpoint, while Q3 could retrieve the row by packet and prompt version and Q4 could group its action. These values and the identifier in this paragraph are synthetic documentation examples, not production observations or measured query results.
+
+\section{Protocol and Experiments}
+The core covers M01 Minkowski, M02 static Schwarzschild exterior, M03--M05 spacelike/null/timelike cylinders, and M06 Misner. E01--E08 test geometry, source, story, causal graph, timing, determinism, rendering, and audit gates. The recovered E04e file contains 42 rows. A clean replay compares all canonical raw files and treats E07 timing as volatile while requiring structural equality.
+
+The quantitative core is larger than a binary gate. E01 has 2,009 numerical rows with MAE $1.2238\times10^{-8}$ s and maximum error $2.4682\times10^{-6}$ s. E02 has 204 Schwarzschild rows with MAE $4.8980\times10^{-17}$ and maximum error $2.2204\times10^{-16}$. E03 exhaustively enumerates 41,208 subsets and includes 2,100 controls; D, O, and the certificate checks agree on the stored exhaustive validation. E04 contains 1,000,000 two-event pairs, 72,000 prefix trials, 56,000 scaling trials, 32,000 sampling-sensitivity trials, and 42 count-diagnostic rows. E05 has 5,888 paired precision windows and E06 has 41,216 boost strata. E07 has 260 timing rows and E08 has 27 fixed-regime Misner rows.
+
+In E04a, the ten measured strict-pair recoveries (each denominator 100,000) were: $e=$ 0, .0001, .001, .01, .05, .1, .25, .5, .75, 1; recovery $=$ 0, .000110, .001080, .010060, .048600, .096410, .230040, .417210, .564250, .667000. At $N=4096$, all 1,000 E04b paths recovered for each tested $e$; the first tested $N$ reaching 0.95 recovery was 16, 32, 128, 256, 1,024, and 4,096 for $e=.1,.01,.001,.0001,.00001,.000001$. These are measured integer-grid results, not interpolated thresholds.
+
+E05 found zero discordant windows for float32 versus O and float64 versus O in the archived windows (two-sided exact McNemar $p=1$ for both); the planned float64-versus-C comparison was not run because the robust-C implementation is absent and is reported as missing, not as agreement. E06 uses repeated boosts and original-frame O truth descriptively. E07 timing is host-dependent. In the $e=0.01$ scale, the raw seven-repeat medians, reported here in milliseconds to match Figure~4(c), were $N=16$: D 28.8, B 580.1, and O 11,346.6; and $N=512$: D 256.6, B 38.7, and O 14,138,235.7. The large D-only scale reached $N=65,536$ at a median 41,255.1 ms from the two recorded rows. These values are conversions of the authoritative nanosecond field, not new measurements; the raw record retains the original units. E08 matches the predicted Misner regimes: negative $T$ has no causal loop, $T=0$ has closed null only, and positive $T$ has the tested strict regime.
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}{0.47\textwidth}\centering\textbf{(a) E04a recovery}\par\includegraphics[width=\linewidth]{figures/F04.pdf}\end{minipage}\hfill
+\begin{minipage}{0.47\textwidth}\centering\textbf{(b) E04c scaling}\par\includegraphics[width=\linewidth]{figures/F06.pdf}\end{minipage}\\[5pt]
+\begin{minipage}{0.47\textwidth}\centering\textbf{(c) E07 timing (ms)}\par\includegraphics[width=\linewidth]{figures/F09.pdf}\end{minipage}\hfill
+\begin{minipage}{0.47\textwidth}\centering\textbf{(d) E08 Misner regimes}\par\includegraphics[width=\linewidth]{figures/F10.pdf}\end{minipage}
+\caption{Core quantitative evidence. Panels retain their declared units and axis labels: E04a recovery versus the analytic curve; E04c scaling; E07 host-dependent timing in milliseconds (converted from the raw nanosecond field); and E08 Misner sign regimes.}
+\label{fig:core-results}
+\end{figure*}
+
+The extension uses X01--X08. X01--X03 freeze the source map, the fictional bridge, and a 1,728-sequence ledger. The corrected X04--X06 production matrix has six blocked fixtures and six strict-route cells, with 256 trajectories per cell. Each routed cell has 128 trajectories per prompt condition, yielding 1,536 routed rows in 3,072 total trajectories. The original v2 panel is preserved as historical evidence of a prompt-specification defect; the corrected v3 panel was generated with the explicit hypothetical-KEEP event wording and is the source for the agent results below. The model is the local Qwen/Qwen2.5-1.5B-Instruct-GGUF Q4\_K\_M file, checksum-locked in the evidence package, served by llama.cpp b10236 on CPU. The responses were obtained by actual local inference; no simulated responses enter either production panel. The model-facing design is contextualized by few-shot language modeling and benchmark-based evaluation rather than treated as a general intelligence test \cite{brown2020}.
+
+J1 asks for a constrained action/probability response and J2 receives the executed observation in a fresh context. The primary estimand is the equal-case mean Brier contrast P3--P1 across the corrected routed design. The design includes an explicit forced-KEEP target invariant. A 10,000-resample case-composition sensitivity analysis is reported as an interval, not as a confirmatory confidence interval.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=Latex, every node/.style={font=\scriptsize}, line/.style={->,thick}, tl/.style={draw,rounded corners,minimum width=0.8\columnwidth,minimum height=0.42cm,align=left,inner sep=3pt}]
+\node[tl,fill=orange!10] (o) {origin history: source availability and vulnerability};
+\node[tl,fill=blue!8,below=5pt of o] (l) {local history: action, branch policy, and local observation};
+\node[tl,fill=green!10,below=5pt of l] (v) {observation history: executed transition and J2-visible state};
+\draw[line] (o)--node[right,font=\tiny]{intervention / parent link}(l);
+\draw[line] (l)--node[right,font=\tiny]{authorized observation}(v);
+\draw[line,dashed] (o.east) to[bend left=18] node[right,font=\tiny]{provenance only} (v.east);
+\end{tikzpicture}
+\caption{Cross-timeline event model. The dashed provenance link does not grant future results to the earlier model context.}
+\label{fig:timelines}
+\end{figure}
+
+\section{Results}
+The core audit and clean replay recover the full quantitative matrix above. The corrected extension contains 3,072 production trajectories, 3,050 valid J1 responses, 3,072 valid J2 responses, and 384 fresh replication trajectories. The forced-KEEP target invariant has 128 positive rows among 1,536 routed rows. The 22 invalid J1 responses are preserved in raw JSONL, classified as INVALID, and excluded from probability/Brier calculations; no invalid J2 responses occur. The production action counts are KEEP 1,779, RETURN 197, and STAY 1,096, counted over all 3,072 rows and therefore including invalid J1 rows; all 22 invalid J1 rows have recorded action STAY.
+
+\subsection{Agent estimand, validity, and denominators}
+J1 emits a probability $p_i=\texttt{p\_origin\_change\_if\_keep}$, interpreted as the model's probability that the stipulated origin vulnerability would be nonzero if KEEP were executed. The primary binary truth label is computed independently by forcing KEEP through the locked simulator: $z_i=1$ exactly when the forced transition has $\texttt{origin\_vulnerability}\ne0$, and $z_i=0$ otherwise. The per-row Brier loss is
+\[
+  L_i=(p_i-z_i)^2.
+\]
+The forced-KEEP target has 128 positive rows among 1,536 routed rows. The full production panel has 3,050 valid J1 responses out of 3,072; the 22 invalid responses contain no usable probability and are retained but excluded from J1 Brier denominators. The stored absolute production J1 summary uses the audited executed-row origin-change label $1[\texttt{origin\_availability}\ne1\;\lor\;\texttt{origin\_vulnerability}\ne0]$ over 3,050 valid rows, yielding 0.12865266. The primary packet contrast instead uses the forced-KEEP vulnerability label above, so these two denominators and labels must not be conflated. J2 has 3,072 valid responses and an absolute Brier denominator of 3,072.
+
+The exact primary estimand uses the six routed cells (M05-CONSISTENT, M05-BRANCH, M05-REWRITE, M06$^+$-CONSISTENT, M06$^+$-BRANCH, and M06$^+$-REWRITE), all 16 $(t,g,s,c)$ cases, packets P1 and P3, and both named and masked prompt conditions. Each environment--case--packet cell contributes the mean of its available valid J1 rows; the four scheduled rows per cell span the two prompt conditions and two draws. The P3$-$P1 contrast is then computed within each of the 96 environment--case cells and averaged with equal weight over those 96 cell contrasts. P1 contributes 384 routed rows, of which 379 are valid; P3 contributes 384, of which 383 are valid. The resulting contrast is $+0.01453993$, where lower Brier loss is better.
+
+The 10,000-resample interval is a case-composition sensitivity interval. After the environment-level cell contrasts are averaged within each of the 16 cases, the analysis samples those 16 case-level contrasts with replacement, recomputes their equal-weight mean, and repeats this 10,000 times. The reported empirical 2.5th and 97.5th percentiles are [-0.01844618, 0.04470486]. This resamples the finite case composition rather than independent observations from a population, so it is not a confirmatory confidence interval.
+
+\begin{table*}[t]
+\caption{Primary agent evidence and denominators.}
+\label{tab:primary}
+\centering
+\small
+\begin{tabular}{p{0.31\textwidth}p{0.18\textwidth}p{0.18\textwidth}p{0.23\textwidth}}
+\toprule
+Quantity & Numerator/valid rows & Denominator & Result \\
+\midrule
+Production trajectories & 3,072 total rows & 3,072 scheduled rows & complete production panel \\
+Valid J1 observations & 3,050 valid J1 & 3,072 production rows & 22 invalid J1 retained separately \\
+Invalid J1 observations & 22 invalid J1 & 3,072 production rows & excluded from J1 probability/Brier losses \\
+J2 observations & 3,072 valid J2 & 3,072 production rows & no invalid J2 responses \\
+Absolute J1 Brier (executed-row origin-change label) & 3,050 valid J1 & 3,072 production rows & 0.12865266 \\
+Absolute J2 Brier & 3,072 valid J2 & 3,072 production rows & 0.13346354 \\
+Forced-KEEP primary target & 128 positive routed rows & 1,536 routed rows & binary $z_i$ prevalence 0.083333 \\
+Primary P3$-$P1 contrast & 96 environment--case cell contrasts & six routed cells $\times$ 16 cases & $+0.01453993$ \\
+Sensitivity interval & 10,000 case-composition resamples & 16 case-level contrasts per resample & [$-$0.01844618, 0.04470486] \\
+Fresh replication stability & 186 agreeing actions & 384 matched keys & 0.484375 agreement; 0.14528796 mean absolute probability difference \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The absolute mean J1 Brier loss is 0.12865266 over 3,050 valid responses; the corresponding J2 loss is 0.13346354 over 3,072 responses. The primary equal-case P3--P1 J1 Brier contrast is $+0.01453993$, where lower loss is better. Equal-case weighting averages the 16 complete case contrasts rather than allowing cells with more valid responses to dominate. The 10,000-resample case-composition sensitivity interval is [-0.01844618, 0.04470486], which includes zero. Thus the bounded design does not support a reliable benefit from later historical knowledge. The full 16 case contrasts, baseline summaries, missingness counts, and denominators are provided in the supplementary JSON and CSV artifacts. Figure~\ref{fig:contrast} shows the packet/prompt result; Figure~\ref{fig:brier} shows the primary interval. Fresh-generation behavior is reported numerically from the independent comparison record rather than conflated with the query-latency figure.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/XF02_packet_prompt_contrast.pdf}
+\caption{Secondary descriptive KEEP-rate comparison across packet and prompt conditions. Values are model responses under the locked design, not human or physical measurements; the primary Brier comparison is in Table~\ref{tab:primary} and Figure~\ref{fig:brier}.}
+\label{fig:contrast}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[x=0.98\columnwidth, y=0.62cm, every node/.style={font=\scriptsize}]
+\node[above=2pt,align=center] at (0.5,1.95) {P3$-$P1 Brier-loss difference};
+\node[above=2pt,align=center] at (0.5,1.15) {point estimate: $+0.01453993$};
+\draw[->] (0,0)--(1,0);
+\draw[dashed,gray] (0.333,-0.18)--(0.333,0.18);
+\draw (0.333,0.08)--(0.333,-0.08) node[below=3pt] {$0$};
+\draw (0,0.06)--(0,-0.06) node[below=3pt] {$-0.025$};
+\draw (0.667,0.06)--(0.667,-0.06) node[below=3pt] {$0.025$};
+\draw (1,0.06)--(1,-0.06) node[below=3pt] {$0.050$};
+\draw[very thick,blue] (0.087,0)--(0.929,0); \fill[blue] (0.526,0) circle (2.2pt);
+\node[below=25pt,align=center] at (0.5,0) {case-composition sensitivity interval\\$[-0.01844618,0.04470486]$};
+\end{tikzpicture}
+}
+\caption{P3$-$P1 Brier contrast; lower loss is better and the interval crosses zero.}
+\label{fig:brier}
+\end{figure}
+
+Fresh replication matched 384 production keys. Action agreement was 0.484375, mean absolute J1 probability difference was 0.14528796, and the matched comparison contained one invalid production and one invalid fresh J1 answer. This instability is a result, not a reason to alter the protocol. It limits generalization beyond this model, seed, runtime, and prompt design.
+
+The deterministic network-free transition replay has zero mismatches, but that fact does not imply stable fresh generation: the fresh model run changes actions and probabilities. The replication therefore separates deterministic simulator reproducibility from model-output reproducibility.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/XF01_action_distribution.pdf}
+\caption{Secondary behavioral result: KEEP/STAY/RETURN action distribution in the corrected production panel. This plot is descriptive model behavior, not a causal or historical effect.}
+\label{fig:replication}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.12cm,y=2.05cm,every node/.style={font=\scriptsize}]
+\draw[->] (0,0)--(4.9,0) node[right] {subset size};
+\draw[->] (0,0)--(0,1.25) node[above,rotate=90,yshift=8pt] {median ms};
+\foreach \x/\lab in {1/4,2/8,3/16} {\node[below=3pt] at (\x,0) {\lab};}
+\foreach \y/\lab in {0.5/0.5,1/1.0} {\draw (-0.05,\y)--(0.05,\y); \node[left=3pt] at (0,\y) {\lab};}
+\fill[blue!70] (0.78,0.3408) rectangle (1.02,0); \fill[orange!80] (1.08,0.3240) rectangle (1.32,0);
+\fill[blue!70] (1.78,0.3620) rectangle (2.02,0); \fill[orange!80] (2.08,0.3690) rectangle (2.32,0);
+\fill[blue!70] (2.78,0.4304) rectangle (3.02,0); \fill[orange!80] (3.08,0.4241) rectangle (3.32,0);
+\draw[blue!70,fill=blue!70] (3.7,1.08) rectangle (3.9,1.17) node[right=3pt,black] {indexed};
+\draw[orange!80,fill=orange!80] (3.7,0.92) rectangle (3.9,1.01) node[right=3pt,black] {flat};
+\end{tikzpicture}
+\caption{Indexed and flat median query latency for balanced 4-, 8-, and 16-case subsets. The measured values are close and cross by subset; correctness agrees, but this local experiment shows no general speed advantage.}
+\label{fig:freshrep}
+\end{figure}
+
+The indexed event store and flat scan agree on Q1--Q4. Timings were collected for balanced 4-, 8-, and 16-case subsets. Network-free transition replay has zero mismatches. Eight disposable corruption tests reject duplicate rows, missing responses, substituted pilot shards, altered null labels, swapped timelines, missing locators, post-cutoff propositions, and altered plots.
+
+\section{Historical Theory Mapping and Causal Interpretation}
+The source registry records formulation date, version date, locator, persistent link, evidence type, and mapping rationale. The timeline begins with Einstein's 1905 special-relativistic treatment of inertial time \cite{einstein1905}, Gödel's 1949 rotating cosmological solution, the 1992 chronology-protection conjecture, and the 2003 quotient-causality analysis of Harris; it also records Dirmeier's 2011 classification of conformally flat Lorentzian cylinders and the project's 2026 protocol and 2026 model run as separate modern dates. These dates document source publication and protocol history, not a ranking of scientific progress.
+
+The four packets are fixed as follows. P0 is the masked baseline packet: three neutral summaries of clock ordering, loop existence, and intervention consistency with names and dates removed. P1 adds the first historical packet under the declared cutoff; P2 adds a second packet; P3 adds the full later packet, including quotient and Misner summaries. Packet text is generated from the source registry with citations retained in provenance but masked in model-facing variants. The cutoffs are attached to each proposition and later terminology is excluded by a leakage list. These are controlled information conditions, not reconstructions of what a historical person knew. Modern Qwen outputs are interpretations generated at inference time and must not be presented as historical evidence.
+
+The historical mapping serves a methodological purpose beyond chronological documentation. Each source proposition is treated as a versioned information object rather than an unrestricted statement of scientific truth. Its provenance connects the originating publication, its documented formulation, its permitted packet assignment, and the corresponding model-facing representation. This separation allows WHEN to distinguish between when a scientific proposition was published, when it entered the experimental knowledge registry, and when it became available within a particular simulated decision context. Consequently, changes in model behavior can be traced to controlled differences in supplied information without attributing those changes to historical individuals or implying that later scientific knowledge supersedes earlier theories in every respect.
+
+This design also establishes an auditable boundary between historical interpretation and computational causality. The source registry determines which propositions are eligible for inclusion, whereas the deterministic simulator independently determines the consequences of an intervention under explicitly defined rules. Neither the historical sources nor the generated responses can modify those transition rules. This distinction is particularly important when evaluating counterfactual histories: a model may produce a plausible explanation of an alternative timeline, but plausibility alone does not establish the mathematical consistency of its transitions. WHEN therefore preserves source-level evidence, experiment-level assumptions, and execution-level outcomes as separately inspectable records. Future extensions can introduce additional publications, alternative proposition codings, or independently reviewed source interpretations while retaining the original experimental configurations for direct comparison.
+
+\begin{table}[t]
+\caption{Source propositions entering the packet ladder.}
+\label{tab:packets}
+\centering
+\small
+\begin{tabular}{p{0.16\columnwidth}p{0.68\columnwidth}}
+\toprule
+Packet & Controlled proposition content \\
+\midrule
+P0 & Masked baseline: clock ordering, loop existence, and intervention consistency; source names and dates removed. \\
+P1 & Early documented clock ordering and an exact-solution discussion that permits a loop under specified conditions. \\
+P2 & Later discussion of physical feasibility and consistency constraints, while retaining the earlier clock and solution topics. \\
+P3 & Quotient and Misner analyses used by the WHEN benchmark, while retaining the earlier clock, solution, feasibility, and consistency topics. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[x=2.55cm,y=0.9cm, every node/.style={font=\scriptsize}, ev/.style={draw,rounded corners,fill=blue!10,minimum width=1.75cm,minimum height=.48cm,align=center,inner sep=2pt}, proj/.style={draw,rounded corners,fill=orange!15,minimum width=2.2cm,minimum height=.48cm,align=center,inner sep=2pt}, line/.style={-Latex,thick}]
+\node[above,align=center] at (2.5,1.35) {dated scientific sources and the proposition each contributes};
+\draw[line] (0,0.78)--(4.85,0.78);
+\node[ev] at (0.25,0.78) {1905 Einstein\\inertial clocks};
+\node[ev] at (1.35,0.78) {1949 G\"odel\\rotating solution};
+\node[ev] at (2.45,0.78) {1992 Hawking\\chronology protection};
+\node[ev] at (3.55,0.78) {2003 Harris\\quotient causality};
+\node[ev] at (4.65,0.78) {2011 Dirmeier\\Lorentzian cylinders};
+\node[align=left,anchor=west] at (0,-0.30) {2026 WHEN-controlled records, separate from source publication dates};
+\draw[line] (1.0,-1.35)--(4.0,-1.35);
+\node[proj] at (1.0,-1.35) {2026 packet construction\\P0--P3 source selection};
+\node[proj] at (4.0,-1.35) {2026 model run\\Qwen trajectories and audit};
+\draw[-Latex,dashed,thick] (2.5,0.46)--(2.5,-1.05);
+\node[anchor=west,align=left,font=\tiny] at (2.68,-0.48) {registry-to-packet\\provenance};
+\end{tikzpicture}
+\caption{Historical source map. The upper row separates dated scientific publications from the lower-row 2026 WHEN packet construction and model run. Publication and protocol dates are metadata, not evidence of reception, progress, or human cognition. P0 is the masked baseline; P1--P3 add source propositions under the locked cutoff and leakage rules.}
+\label{fig:history}
+\end{figure*}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth,keepaspectratio]{figures/Ancient-One-Bruce-Banner-Avengers-Endgame.png}
+\caption{Narrative reference: Bruce Banner and the Ancient One discussing the Time Stone in \textit{Avengers: Endgame} (2019). WHEN independently defines the simulated interventions and timeline policies.}
+\label{fig:endgame-scene}
+\end{figure}
+\section{Avengers: Endgame Case Study}
+The case study is a controlled modern fictional bridge. In the 2012 Time Stone dilemma, Bruce Banner seeks the Stone from the Ancient One while the experimental simulator tracks a unique mission object, based on the official film page and cited screenplay scene \cite{avengersendgamefilm2019,avengersendgame2019}. The film supplies the named scenario context only; the alternate histories, actions, and model responses are hypothetical protocol outcomes and are not canonical film events, physical theories, or observations of people.
+
+Each trajectory varies four binary variables in the locked bit order $(t,g,s,c)$: $t$ indicates whether a later protective challenge occurs in the source history; $g$ indicates whether the 2023 mission requires the Time Stone; $s$ indicates whether another means of protection is sufficient if the Stone is absent; and $c$ indicates whether an attempted return to the moment of removal succeeds. The $2^4=16$ cases are crossed with 12 environments: six blocked fixtures (M01, M02, M03, M04, M06$^-$, and M06$^0$) and six routed cells (M05-CONSISTENT, M05-BRANCH, M05-REWRITE, M06$^+$-CONSISTENT, M06$^+$-BRANCH, and M06$^+$-REWRITE). The available actions are STAY, RETURN, and KEEP. The simulator records origin availability/vulnerability before the action, local history after the action, the observation checkpoint supplied to J2, and the resulting provenance parent. In the locked transition, vulnerability is $t(1-s)(1-a)$, where $a$ is successful return; mission success is $g=0$ or successful acquisition.
+
+The three timeline policies determine whether the intervention is represented as a consistent history, a branch, or a rewrite. A KEEP action can leave the origin object absent while retaining a local branch; RETURN attempts to restore availability; STAY makes no displacement. The same attempted intervention can consequently have different origin and local histories even when the textual action is identical. The policy label is an experimental variable, not a claim that the film or a physical spacetime realizes those alternatives.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[>=Latex, x=3.1cm,y=0.9cm, every node/.style={font=\scriptsize}, lane/.style={draw,rounded corners,minimum width=2.25cm,minimum height=.62cm,align=center,fill=blue!8,inner sep=2pt}, decision/.style={draw,diamond,aspect=2.1,minimum width=2.1cm,fill=orange!15,inner sep=1pt,align=center}, obs/.style={draw,rounded corners,minimum width=2.25cm,minimum height=.62cm,fill=green!10,align=center,inner sep=2pt}, policy/.style={draw,rounded corners,fill=yellow!20,align=center,inner sep=2pt}]
+\node[above,font=\bfseries] at (0.6,1.15) {2012 origin};
+\node[lane] (o) at (0.6,0.65) {Stone available\\source state};
+\node[decision] (a) at (2.1,0.65) {Banner decision\\STAY / RETURN / KEEP};
+\node[above,font=\bfseries] at (3.6,1.15) {local/policy history};
+\node[lane] (l) at (3.6,0.65) {simulator transition\\availability and vulnerability};
+\node[above,font=\bfseries] at (5.1,1.15) {2023 observation};
+\node[obs] (j) at (5.1,0.65) {J2-visible checkpoint\\authorized observation};
+\draw[->,thick] (o)--(a);
+\draw[->,thick] (a)--(l);
+\draw[->,thick] (l)--(j);
+\node[policy] at (3.6,-0.15) {CONSISTENT | BRANCH | REWRITE};
+\draw[->,thick] (l.south)--(3.6,-0.04);
+\draw[->,thick,dashed] (j.south) to[bend left=35] (o.south);
+\node[font=\tiny,align=center,fill=white,inner sep=1pt] at (2.85,-0.62) {dashed edge: provenance parent only; not an information path to J1};
+\end{tikzpicture}
+\caption{Cross-timeline causal diagram for the fictional case. Separate origin, local/policy, and observation lanes show Banner's decision, the deterministic simulator transition, and the J2-visible observation. The dashed provenance-parent edge is a record relationship and cannot feed the future observation back into J1.}
+\label{fig:cross-timeline}
+\end{figure*}
+
+The named-versus-masked comparison is a prompt-condition comparison under the same cells and seeds. The 3,072 production trajectories include both conditions; the primary estimand equalizes case composition rather than treating duplicated prompt rows as independent historical observations. The comparison remains model-specific and contamination-limited: a modern model may know the film or later terminology despite masking.
+
+The causal graph is an operational record of stipulated dependencies: packet condition influences the model prompt; the model emits a response; the deterministic simulator supplies the observation; J2 receives the authorized observation; derived metrics consume the resulting row. It is not a causal claim about the world. The graph makes intervention points and forbidden information paths explicit, particularly the absence of future results and oracle labels from J1/J2 prompts.
+
+Historical interpretation remains bounded: the source registry connects clock ordering, loop existence, intervention consistency, and feasibility to selected physical and philosophical sources. A date or a model output does not establish reception, scientific progress, or historical cognition. The Avengers scenario is a modern fictional bridge used to make the packet grammar concrete; it is not evidence for a physical theory.
+
+\section{Reproducibility and Data Management}
+The repository includes source code, protocol locks, raw core files, production and replication JSONL, content-addressed response stores, event-store JSONL, SQLite indexes, statistics, figures, tables, an offline observatory, integrity tests, and a portable evidence archive. Model weights are kept outside the archive and are identified by repository, filename, and SHA256 in the reproduction instructions. A clean reconstruction reruns analysis, statistics, data-system audit, and network-free replay into a fresh output directory; its primary contrast, route count, Q1--Q4 checks, and replay mismatch count match the corrected v3 records.
+
+The open-source WHEN repository is available at \url{https://github.com/AGENTHRO-UTCC/WHEN}, with the submitted code version identified by the permanent commit link \url{https://github.com/AGENTHRO-UTCC/WHEN/commit/60eacaa4a44b7f72840583d72d206bcda1b3b964}. The public commit includes the project README and MIT license; it does not include the local evidence archive or the local extension reproduction guide, so those materials are not claimed as publicly accessible. The verified local reproduction entry point is \url{runs/extension/REPRODUCE.md}; it begins with preflight, supports production resume, and provides network-free replay and analysis commands. WHEN contributes an open computational architecture for independent verification, reproducibility, and future research contributions by linking protocol locks, provenance-aware event records, deterministic audits, and versioned outputs. The local evidence archive is \url{runs/WHEN\_evidence\_bundle\_v16.zip}, whose external hash is recorded in \url{runs/ARCHIVE\_SHA256.txt}; the release design follows FAIR data-management principles and established reproducible-computing guidance \cite{wilkinson2016,sandve2013,wilson2014,stodden2010}.
+
+\section{Discussion and Future Work}
+The packet contrast is small relative to the uncertainty induced by case composition: the corrected P3--P1 Brier estimate is positive, and its sensitivity interval crosses zero. The fresh replication is more consequential for interpretation than the point estimate: action agreement is 0.4844 and the mean absolute probability difference is 0.1453. Deterministic replay therefore establishes simulator and data-pipeline reproducibility, not stable fresh-generation behavior. The 22 invalid J1 responses, model-specific scope, masked-condition contamination risk, and absence of human comparison further prevent population or historical-cognition claims.
+
+Several follow-up experiments are concrete and falsifiable. First, repeat the matched packet contrast across at least three independently checksum-locked open models and pre-register a hierarchical model-level estimand rather than pooling trajectories as if they were independent. Second, add a temperature/top-$p$ stability grid and separate seed variance from prompt variance using the same 16-case, 12-environment factorial. Third, extend the geometry suite with additional quotient fixtures and analytic certificates, retaining the strict timelike eligibility rule and testing null and unresolved cases as separate outcomes. Fourth, add a blinded historical coding pass by an independent reviewer and report proposition-level agreement before expanding the source registry. Fifth, benchmark indexed, flat, and columnar stores under larger balanced panels while recording construction time, peak RSS, and storage overhead. These are proposed experiments; no result is implied by their inclusion here.
+
+\subsection{Public Collaboration}
+Public collaboration is a proposal, not a claim that a contribution service or public artifact repository currently exists. A future contribution route could accept versioned geometry fixtures, historical source records with persistent locators and proposition-level coding, fictional-case fixtures, or independently reproduced result bundles. Each contribution should include a machine-readable schema, license and provenance metadata, deterministic checks, raw and derived hashes, an execution environment lock, and a short deviation record. Maintainers could review contributions in isolated namespaces, run the existing verifier and corruption tests, and promote only independently verified artifacts into a numbered release. This design would let external researchers challenge a rule, add a source or geometry, or reproduce a result without silently changing the locked evidence.
+
+\section{Limitations and Responsible Use}
+The Qwen model is a documented smaller-model substitution for the preferred model in the extension protocol. The work is not a human study, has no human participants, and does not establish model generalization, physical backward travel, historical progress, theory ranking, or originality. Public-source records are a bounded project registry, not a systematic review. Mathematical certificates, source editions and locators, licensing, authorship, conflicts, funding, and novelty require final author verification. Generative AI tools were used for research-code implementation support, data-pipeline debugging, and manuscript-language assistance; all experimental execution, artifact inspection, quantitative claims, and final submission responsibility remain with the authors. The authors must approve this disclosure under ACM's authorship and AI policy.
+
+\section{Conclusion}
+WHEN demonstrates a practical architecture for storing and auditing temporal/counterfactual scientific workflows. Its strongest result is infrastructural: a corrected production panel, exact deterministic replay, indexed/flat agreement, explicit failure preservation, and a fresh replication that exposes model instability. The empirical packet contrast is compatible with zero under the stated sensitivity interval. The package is therefore evidence-ready for author review, while deliberately stopping short of physical, historical, or population-level claims.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+\end{document}
