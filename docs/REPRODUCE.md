@@ -13,6 +13,17 @@ python -m when verify --run runs/replay
 Replay comparison excludes timestamps, paths and performance timings and
 compares raw integer hashes, exact labels, categorical decisions and counts.
 
+## Public SSDBM 2027 evidence bundle
+
+Reviewers can download the public [SSDBM 2027 evidence bundle release](https://github.com/AGENTHRO-UTCC/WHEN/releases/tag/v1.0.0-ssdbm2027).
+The exact ZIP asset is
+`WHEN_SSDBM2027_SCIENTIFICALLY_READY_RELEASE_CANDIDATE_20261226_031900.zip`.
+Download it together with `SHA256SUMS.txt` and verify the archive with:
+
+```bash
+sha256sum -c SHA256SUMS.txt
+```
+
 ## Extended audit and system experiments
 
 Run the event-definition audit before using any agent result:

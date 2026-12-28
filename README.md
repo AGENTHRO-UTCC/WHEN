@@ -1,6 +1,6 @@
 # WHEN
 
-## What History can be ENgineer
+## What History can be ENgineered
 
 <p align="center">
   <img src="https://img.shields.io/badge/license-MIT-2e7d32?style=for-the-badge" alt="License: MIT">
@@ -35,23 +35,30 @@ silently promoted to historical fact.
 | --- | --- |
 | **Complete** | Corrected v3 evidence, deterministic replay, and the recorded independent audits |
 | **Current** | Final author review of manuscript claims, citations, and release materials |
-| **Before submission** | Confirm author details and declarations; verify mathematical derivations, source locators, and citations; resolve figure rights; publish a stable reviewer-accessible archive |
+| **Before submission** | Confirm author details and declarations; verify mathematical derivations, source locators, and citations; resolve figure rights; preserve the public evidence release |
 
-The evidence package remains local rather than reviewer-accessible. Submission
-readiness depends on closing the author and rights checks above.
+The public SSDBM 2027 evidence bundle is available from the
+[GitHub Release](https://github.com/AGENTHRO-UTCC/WHEN/releases/tag/v1.0.0-ssdbm2027).
+Download the exact asset
+`WHEN_SSDBM2027_SCIENTIFICALLY_READY_RELEASE_CANDIDATE_20261226_031900.zip`
+and `SHA256SUMS.txt`, then verify the ZIP with:
+
+```bash
+sha256sum -c SHA256SUMS.txt
+```
 
 ## Repository status
 
 The repository contains the reproducible research code, protocol locks,
 experiment configurations, evidence records, manuscript sources, figures, and
-local release artifacts used for the WHEN SSDBM 2027 research package.
+the documentation for the WHEN SSDBM 2027 research package.
 
 Official repository: <https://github.com/AGENTHRO-UTCC/WHEN>
 
-The current local release candidate is retained as
+The release asset is named
 `WHEN_SSDBM2027_SCIENTIFICALLY_READY_RELEASE_CANDIDATE_20261226_031900.zip`.
 Large raw runs and model files are intentionally kept out of routine source
-checkouts; see the reproduction guide for the expected local paths.
+checkouts; see the reproduction guide for the expected paths.
 
 ## Quick start
 
